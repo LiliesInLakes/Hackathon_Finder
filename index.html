@@ -3,69 +3,74 @@
 <title>Hackathon Finder</title>
 <style>
 :root{--bg:#0f1115;--card:#181b22;--line:#2a2f3a;--tx:#e8eaf0;--mut:#8b93a5;--ac:#7c9cff}
-*{box-sizing:border-box}body{margin:0;font:15px system-ui,sans-serif;background:var(--bg);color:var(--tx)}
-header{padding:24px 20px 8px;max-width:1200px;margin:auto}h1{margin:0;font-size:26px}.sub{color:var(--mut);font-size:13px}
-.wrap{display:grid;grid-template-columns:270px 1fr;gap:20px;max-width:1200px;margin:auto;padding:16px 20px}
+*{box-sizing:border-box}body{margin:0;font:18px/1.4 system-ui,sans-serif;background:var(--bg);color:var(--tx)}
+header{padding:24px 20px 8px;max-width:1200px;margin:auto}h1{margin:0;font-size:26px}.sub{color:var(--mut);font-size:15px}
+.wrap{display:grid;grid-template-columns:310px 1fr;gap:20px;max-width:1200px;margin:auto;padding:16px 20px}
 @media(max-width:800px){.wrap{grid-template-columns:1fr}}
 aside{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;height:fit-content}
-label{display:block;font-size:12px;color:var(--mut);margin:12px 0 4px}
+label{display:block;font-size:14px;color:var(--mut);margin:12px 0 4px}
 input,select{width:100%;padding:8px;background:var(--bg);color:var(--tx);border:1px solid var(--line);border-radius:8px}
-.row{display:flex;gap:6px}.chk{display:flex;gap:8px;align-items:center;margin-top:12px;color:var(--tx);font-size:14px}.chk input{width:auto}
+.row{display:flex;gap:6px}.chk{display:flex;gap:8px;align-items:center;margin-top:12px;font-size:14px}.chk input{width:auto}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-.chip{padding:4px 10px;border:1px solid var(--line);border-radius:99px;cursor:pointer;font-size:12px;color:var(--mut)}
+.chip{padding:4px 10px;border:1px solid var(--line);border-radius:99px;cursor:pointer;font-size:14px;color:var(--mut)}
 .chip.on{background:var(--ac);color:#0b0d12;border-color:var(--ac)}
 button{margin-top:14px;width:100%;padding:8px;border-radius:8px;border:1px solid var(--line);background:none;color:var(--tx);cursor:pointer}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px}
-.card h3{margin:0;font-size:16px;line-height:1.3}.card a{color:inherit;text-decoration:none}.card a:hover{color:var(--ac)}
-.meta{color:var(--mut);font-size:13px}.pill{font-size:11px;padding:2px 8px;border-radius:6px;background:#242a36;margin-right:4px;display:inline-block;margin-bottom:4px}
-.good{background:#1f3a2c;color:#7ee2a8}.src{color:var(--ac)}.count{margin:0 0 12px;color:var(--mut)}
+.list{display:flex;flex-direction:column;gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.card h3{margin:0;font-size:22px}.card a{color:inherit;text-decoration:none}.card a:hover{color:var(--ac)}
+.meta{color:var(--mut);font-size:15px}.desc{font-size:17px;line-height:1.5}
+.pill{font-size:14px;padding:3px 10px;border-radius:6px;background:#242a36;margin:2px 4px 0 0;display:inline-block}
+.good{background:#1f3a2c;color:#7ee2a8}.warn{background:#3a2f1f;color:#e2c27e}.src{color:var(--ac)}.count{margin:0 0 12px;color:var(--mut)}
 </style></head><body>
 <header><h1>Hackathon Finder</h1><div class="sub" id="upd"></div></header>
 <div class="wrap">
 <aside>
  <label>Search</label><input id="q" placeholder="name, org, keyword">
- <label>Starts between</label><div class="row"><input type="date" id="s1"><input type="date" id="s2"></div>
- <label>Ends between</label><div class="row"><input type="date" id="e1"><input type="date" id="e2"></div>
+ <label>Starts on or after</label><input type="date" id="s1">
+ <label>Ends on or before (undated ends stay)</label><input type="date" id="e2">
  <label>Mode</label><select id="mode"><option value="">Any</option><option>Online</option><option>Offline</option></select>
- <label>Min prize (number in listing's currency)</label><input type="number" id="prize" min="0" placeholder="0">
+ <label>Region (offline)</label><select id="region"><option value="">Any</option></select>
+ <label>Min prize</label><div class="row"><select id="cur"><option value="">Any currency</option></select><input type="number" id="prize" min="0" placeholder="0"></div>
  <label>Source</label><select id="src"><option value="">All</option></select>
- <label>Sort</label><select id="sort"><option value="end">Ending soonest</option><option value="start">Starting soonest</option><option value="prize">Biggest prize</option></select>
+ <label>Sort</label><select id="sort"><option value="end">Ending soonest</option><option value="start">Starting soonest</option><option value="prize">Biggest prize</option><option value="region">Region (A–Z)</option></select>
  <div class="chk"><input type="checkbox" id="travel"><span>Free travel / accommodation mentioned</span></div>
  <label>Topics</label><div class="chips" id="topics"></div>
  <button id="reset">Reset filters</button>
 </aside>
-<main><p class="count" id="count"></p><div class="grid" id="list"></div></main>
+<main><p class="count" id="count"></p><div class="list" id="list"></div></main>
 </div>
 <script src="data.js"></script>
 <script>
-const $=id=>document.getElementById(id), D=window.HACKATHONS||[];
-const today=new Date().toISOString().slice(0,10);
-// Always hide finished hackathons, even if data.js is stale. Undated entries stay (check link).
-const live=D.filter(h=>!(h.end&&h.end<today)&&!(h.start==null&&h.end==null&&false));
-let topics=new Set();
+const $=id=>document.getElementById(id), D=window.HACKATHONS||[], today=new Date().toISOString().slice(0,10);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+// finished = end date (or registration deadline) passed; with neither, a past start date means finished
+const ended=h=>{const e=h.end||h.deadline;return e?e<today:!!(h.start&&h.start<today)};
+const live=D.filter(h=>!ended(h)); const topics=new Set();
 $("upd").textContent=window.UPDATED?"Data last scraped "+new Date(window.UPDATED).toLocaleString()+" · finished events are hidden":"No data yet. Run scraper.py first.";
-[...new Set(live.map(h=>h.source))].forEach(s=>$("src").add(new Option(s,s)));
-const allTopics=[...new Set(live.flatMap(h=>h.tags))].sort();
-allTopics.forEach(t=>{const c=document.createElement("span");c.className="chip";c.textContent=t;
+const fill=(id,vals)=>[...new Set(vals.filter(Boolean))].sort().forEach(v=>$(id).add(new Option(v,v)));
+fill("src",live.map(h=>h.source)); fill("cur",live.map(h=>h.prize&&h.cur)); fill("region",live.filter(h=>h.mode==="Offline").map(h=>h.region));
+[...new Set(live.flatMap(h=>h.tags))].sort().forEach(t=>{const c=document.createElement("span");c.className="chip";c.textContent=t;
  c.onclick=()=>{topics.has(t)?topics.delete(t):topics.add(t);c.classList.toggle("on");render()};$("topics").append(c)});
-const fmt=d=>d?new Date(d).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"}):"?";
+const fmt=d=>d?new Date(d).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"}):null;
+const money=h=>h.cur+h.prize.toLocaleString(h.cur==="₹"?"en-IN":"en-US");
 function render(){
- const q=$("q").value.toLowerCase(),s1=$("s1").value,s2=$("s2").value,e1=$("e1").value,e2=$("e2").value,
-  mode=$("mode").value,mp=+$("prize").value||0,src=$("src").value,tr=$("travel").checked;
+ const q=$("q").value.toLowerCase(),s1=$("s1").value,e2=$("e2").value,mode=$("mode").value,reg=$("region").value,
+  cur=$("cur").value,mp=+$("prize").value||0,src=$("src").value,tr=$("travel").checked;
  let r=live.filter(h=>
-  (!q||(h.title+" "+h.org).toLowerCase().includes(q))&&
-  (!s1||(h.start&&h.start>=s1))&&(!s2||(h.start&&h.start<=s2))&&
-  (!e1||(h.end&&h.end>=e1))&&(!e2||(h.end&&h.end<=e2))&&
-  (!mode||h.mode===mode)&&(h.prize>=mp)&&(!src||h.source===src)&&(!tr||h.freeTravel)&&
-  (!topics.size||h.tags.some(t=>topics.has(t))));
- const k=$("sort").value, key=h=>k==="prize"?-h.prize:(h[k]||"9999");
+  (!q||(h.title+" "+h.org+" "+h.desc).toLowerCase().includes(q))&&
+  (!s1||(h.start&&h.start>=s1))&&(!e2||!h.end||h.end<=e2)&&
+  (!mode||h.mode===mode)&&(!reg||h.region===reg)&&(!cur||h.cur===cur)&&(!mp||h.prize>=mp)&&
+  (!src||h.source===src)&&(!tr||h.freeTravel)&&(!topics.size||h.tags.some(t=>topics.has(t))));
+ const k=$("sort").value, key=h=>k==="prize"?-h.prize:k==="region"?(h.region||"~"):k==="start"?(h.start||h.deadline||h.end||"9999"):(h.end||h.deadline||h.start||"9999");
  r.sort((a,b)=>key(a)<key(b)?-1:key(a)>key(b)?1:0);
  $("count").textContent=r.length+" hackathon"+(r.length==1?"":"s");
- $("list").innerHTML=r.map(h=>`<div class="card"><h3><a href="${h.url}" target="_blank" rel="noopener">${h.title}</a></h3>
- <div class="meta"><span class="src">${h.source}</span>${h.org?" · "+h.org:""}</div>
- <div class="meta">${fmt(h.start)} → ${fmt(h.end)}${h.deadline?" · register by "+fmt(h.deadline):""}</div>
- <div><span class="pill">${h.mode}</span>${h.prize?`<span class="pill good">Prize ${h.prize.toLocaleString()}</span>`:""}${h.freeTravel?'<span class="pill good">Travel support</span>':""}${h.tags.map(t=>`<span class="pill">${t}</span>`).join("")}</div></div>`).join("");
+ $("list").innerHTML=r.map(h=>{const s=fmt(h.start),e=fmt(h.end),d=fmt(h.deadline);
+  const dates=[s&&"Starts "+s,e&&"Ends "+e,d&&"Register by "+d].filter(Boolean).join(" · ")||"Dates not listed. Check the link";
+  return `<div class="card"><h3><a href="${esc(h.url)}" target="_blank" rel="noopener">${esc(h.title)}</a></h3>
+ <div class="meta"><span class="src">${esc(h.source)}</span>${h.org?" · "+esc(h.org):""} · ${dates}</div>
+ <div class="desc">${esc(h.desc)}</div>
+ <div><span class="pill">${h.mode}</span>${h.mode==="Offline"?`<span class="pill warn">📍 ${esc(h.region||"Region not listed")}</span>`:""}${h.start&&h.start<today?'<span class="pill">Ongoing</span>':""}
+ ${h.prize?`<span class="pill good">Prize ${esc(money(h))}</span>`:""}${h.freeTravel?'<span class="pill good">Free travel / stay</span>':'<span class="pill">No travel support</span>'}${h.tags.map(t=>`<span class="pill">${esc(t)}</span>`).join("")}</div></div>`}).join("");
 }
 document.querySelectorAll("aside input,aside select").forEach(e=>e.oninput=render);
 $("reset").onclick=()=>{document.querySelectorAll("aside input,aside select").forEach(e=>e.type==="checkbox"?e.checked=false:e.value="");
