@@ -16,19 +16,31 @@ Run: `pip install -r requirements.txt && python server.py`. Page has a Refresh b
 - Relevance: when ANY filter/keyword/topic is set, show only items matching at least one keyword (semantic via synonym groups in index.html SYN + scraper TOPICS). With no filter, everything shows.
 - Regions: India -> state/UT only; college names replaced by the college's place; outside India -> "City, Country".
 - IIT-hosted events get an IIT badge (e.g. "IIT Bombay").
-- Brief per card (bullets): topic one-liner, prize, organiser, start->end (with time if known), online/offline + region. Full text behind "Read more".
+- Brief per card (bullets): topic one-liner, prize, organiser, start->end (with time if known), online/offline + region. Direct concise summary without Read more.
 - Big companies wanted: Google, Microsoft, Amazon, Meta, Flipkart, Razorpay, Zomato, NVIDIA, Hugging Face, Samsung + other big AI cos (list BIGCOS in scraper.py). Done by (a) Devpost search per company, (b) tagging items whose org/title/url match BIGCOS (`company` field, "Big companies only" filter), (c) manual.json for recurring programs.
+
+## Design
+Follow `DESIGN.md` exactly (Direction A "Timetable": Archivo + IBM Plex Mono, ink/paper/one signal red, rows not cards). Do not restyle without asking the user. Do not add Read-more, pills, cards, gradients.
+
+## NOTE: scraper.py edited outside the session
+Between sessions the working scraper.py gained (not by Claude): Ollama small-model briefs (brief_cache.json, env OLLAMA_URL/BRIEF_MODEL, default qwen2.5:1.5b; extractive fallback), `ticket` (student price) for conferences, `valid()` (drop if start < registration deadline), college-exclusive + foreign-not-open-to-India filters, `loose_dates()`, card-based Reskilll parsing, manual.json with ROSCon entries. Always read the CURRENT scraper.py before patching; never overwrite from memory.
 
 ## Bugs fixed (from user screenshot)
 - Region showed a raw Python dict: Unstop `address.country` is a dict -> now read `.name` and normalised.
 - `&ndash;` etc. appeared: Unstop descriptions are double HTML-escaped -> `unesc()` unescapes twice.
-- Descriptions were cut mid-sentence at 240 chars -> now full text (<=1500, cut at sentence) with Read more toggle.
+- Descriptions were cut mid-sentence at 240 chars -> full text clean extractive/SLM briefs with no Read more.
 - "United" matched the college regex ("nit") and dropped countries -> word boundaries.
 
 ## Status / TODO (update me)
-- DONE: all items above written; helpers + conference source tested in sandbox (40 conference rows parsed).
-- NOT VERIFIED (sandbox had no access to Unstop/Devpost/MLH/Devfolio): live scraping of those sites, MLH selectors (has JSON-LD fallback; check log line "mlh <year>: N (HTTP .., blocks found)"), Devpost `search` param, "global hackathons missing" fix. First thing next session: run `python scraper.py`, read the per-source counts, fix any source that returns 0.
-- TODO: manual.json seed for big-company programs (Google Solution Challenge, Microsoft Imagine Cup, Meta Hacker Cup, NVIDIA/Hugging Face events, Amazon ML Challenge, Flipkart GRiD) — URLs/dates must be confirmed with the user or web, not guessed.
-- TODO: scrape big-company career/event pages directly (only search + tagging exists now). Ask user which pages if unclear.
-- TODO: true semantic matching (embeddings) is NOT implemented; synonym groups only.
-- Unstop list API gives only registration dates; event dates come from each page's /amp (enrich()). Needs checking that regexes still match.
+- DONE:
+  - Removed all Read more references in UI, scraper, and documentation.
+  - Reset filters button fixed to explicitly clear date inputs (`valueAsDate = null`) and trigger re-render on input + change.
+  - "Starts on or after" filter properly checks `h.start || h.deadline || h.end`.
+  - Ended logic updated: any event that concluded before today (including 2025/past dates) is filtered out in both UI and scraper.
+  - Fixed brief generation: enhanced `BOILER` and `GOOD_SIGNAL` regexes to prevent logistical notices from becoming the brief sentence.
+  - Added scrapers for Hack2skill, HackerEarth, Kaggle, and Luma.
+  - MLH scraper upgraded with season event selectors, date parsing, location parsing, and card fallbacks.
+  - Seeded manual.json with ROSCon (global + India with student ticket prices) and big company flagship hackathons (Google Solution Challenge, Microsoft Imagine Cup, Meta Hacker Cup, Amazon ML Challenge, Flipkart GRiD).
+  - Search input updated to explicitly support searching by hackathon name or keyword.
+- NOTES:
+  - To enable SLM briefs via Ollama: `ollama run qwen2.5:1.5b` (or set `OLLAMA_URL` and `BRIEF_MODEL`). If Ollama is not active, high-precision extractive sentence fallback is automatically used.
