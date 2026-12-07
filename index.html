@@ -1,644 +1,644 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <title>Hackathon Finder</title>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <style>
-    /* Direction A "Timetable" — see DESIGN.md. Tokens only; no colours outside these. */
-    :root {
-      --paper: #f4f5f6;
-      --ink: #0c0d0f;
-      --mute: #5d646c;
-      --rule: #cdd1d6;
-      --sig: #e5321b;
-      --sigx: #fff;
-      --ok: #0b6b3a;
-      --sans: Archivo, "Helvetica Neue", Arial, sans-serif;
-      --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
-      color-scheme: light dark;
-    }
-
-    @media (prefers-color-scheme: dark) {
+  <!DOCTYPE html>
+  <html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <title>Hackathon Finder</title>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+      /* Direction A "Timetable" — see DESIGN.md. Tokens only; no colours outside these. */
       :root {
-        --paper: #0d0e10;
-        --ink: #ecebe8;
-        --mute: #979ea6;
-        --rule: #2a2d32;
-        --sig: #ff5a3c;
-        --sigx: #0d0e10;
-        --ok: #6fdc9b;
+        --paper: #f4f5f6;
+        --ink: #0c0d0f;
+        --mute: #5d646c;
+        --rule: #cdd1d6;
+        --sig: #e5321b;
+        --sigx: #fff;
+        --ok: #0b6b3a;
+        --sans: Archivo, "Helvetica Neue", Arial, sans-serif;
+        --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+        color-scheme: light dark;
       }
-    }
 
-    * {
-      box-sizing: border-box;
-    }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --paper: #0d0e10;
+          --ink: #ecebe8;
+          --mute: #979ea6;
+          --rule: #2a2d32;
+          --sig: #ff5a3c;
+          --sigx: #0d0e10;
+          --ok: #6fdc9b;
+        }
+      }
 
-    html {
-      background: var(--paper);
-    }
+      * {
+        box-sizing: border-box;
+      }
 
-    body {
-      margin: 0;
-      font: 500 16px/1.45 var(--sans);
-      color: var(--ink);
-      padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
-    }
+      html {
+        background: var(--paper);
+      }
 
-    .page {
-      max-width: 1280px;
-      margin: auto;
-      padding: 0 24px;
-    }
+      body {
+        margin: 0;
+        font: 500 16px/1.45 var(--sans);
+        color: var(--ink);
+        padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+      }
 
-    header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 12px;
-      padding: 28px 0 14px;
-      border-bottom: 3px solid var(--ink);
-    }
+      .page {
+        max-width: 1280px;
+        margin: auto;
+        padding: 0 24px;
+      }
 
-    h1 {
-      margin: 0;
-      font: 800 clamp(34px, 6vw, 60px)/.95 var(--sans);
-      letter-spacing: -.035em;
-    }
-
-    .sub, #msg {
-      font: 400 12.5px var(--mono);
-      color: var(--mute);
-      margin-top: 8px;
-    }
-
-    .refresh {
-      font: 700 14px var(--sans);
-      background: var(--ink);
-      color: var(--paper);
-      border: 0;
-      padding: 10px 16px;
-      cursor: pointer;
-    }
-
-    .refresh[disabled] {
-      opacity: .55;
-      cursor: wait;
-    }
-
-    nav {
-      display: flex;
-      gap: 28px;
-      border-bottom: 1px solid var(--rule);
-    }
-
-    .tab {
-      font: 700 17px var(--sans);
-      background: none;
-      border: 0;
-      border-bottom: 3px solid transparent;
-      color: var(--mute);
-      padding: 14px 0 11px;
-      margin-bottom: -1px;
-      cursor: pointer;
-    }
-
-    .tab[aria-selected=true] {
-      color: var(--ink);
-      border-color: var(--sig);
-    }
-
-    .cols {
-      display: grid;
-      grid-template-columns: 250px 1fr;
-      gap: 36px;
-      padding-top: 18px;
-    }
-
-    @media (max-width: 860px) {
-      .cols {
-        grid-template-columns: 1fr;
+      header {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: flex-end;
         gap: 12px;
+        padding: 28px 0 14px;
+        border-bottom: 3px solid var(--ink);
       }
-    }
 
-    aside {
-      align-self: start;
-      position: sticky;
-      top: 12px;
-    }
+      h1 {
+        margin: 0;
+        font: 800 clamp(34px, 6vw, 60px)/.95 var(--sans);
+        letter-spacing: -.035em;
+      }
 
-    @media (max-width: 860px) {
+      .sub, #msg {
+        font: 400 12.5px var(--mono);
+        color: var(--mute);
+        margin-top: 8px;
+      }
+
+      .refresh {
+        font: 700 14px var(--sans);
+        background: var(--ink);
+        color: var(--paper);
+        border: 0;
+        padding: 10px 16px;
+        cursor: pointer;
+      }
+
+      .refresh[disabled] {
+        opacity: .55;
+        cursor: wait;
+      }
+
+      nav {
+        display: flex;
+        gap: 28px;
+        border-bottom: 1px solid var(--rule);
+      }
+
+      .tab {
+        font: 700 17px var(--sans);
+        background: none;
+        border: 0;
+        border-bottom: 3px solid transparent;
+        color: var(--mute);
+        padding: 14px 0 11px;
+        margin-bottom: -1px;
+        cursor: pointer;
+      }
+
+      .tab[aria-selected=true] {
+        color: var(--ink);
+        border-color: var(--sig);
+      }
+
+      .cols {
+        display: grid;
+        grid-template-columns: 250px 1fr;
+        gap: 36px;
+        padding-top: 18px;
+      }
+
+      @media (max-width: 860px) {
+        .cols {
+          grid-template-columns: 1fr;
+          gap: 12px;
+        }
+      }
+
       aside {
-        position: static;
+        align-self: start;
+        position: sticky;
+        top: 12px;
       }
-    }
 
-    label {
-      display: block;
-      font: 400 12px var(--mono);
-      color: var(--mute);
-      margin: 14px 0 4px;
-    }
+      @media (max-width: 860px) {
+        aside {
+          position: static;
+        }
+      }
 
-    input, select {
-      width: 100%;
-      padding: 7px 2px;
-      background: transparent;
-      color: var(--ink);
-      border: 0;
-      border-bottom: 1px solid var(--ink);
-      border-radius: 0;
-      font: 500 15px var(--sans);
-    }
+      label {
+        display: block;
+        font: 400 12px var(--mono);
+        color: var(--mute);
+        margin: 14px 0 4px;
+      }
 
-    input:focus, select:focus {
-      outline: 2px solid var(--sig);
-      outline-offset: 2px;
-    }
+      input, select {
+        width: 100%;
+        padding: 7px 2px;
+        background: transparent;
+        color: var(--ink);
+        border: 0;
+        border-bottom: 1px solid var(--ink);
+        border-radius: 0;
+        font: 500 15px var(--sans);
+      }
 
-    select option {
-      background: var(--paper);
-      color: var(--ink);
-    }
+      input:focus, select:focus {
+        outline: 2px solid var(--sig);
+        outline-offset: 2px;
+      }
 
-    .two {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
+      select option {
+        background: var(--paper);
+        color: var(--ink);
+      }
 
-    .chk {
-      display: flex;
-      gap: 9px;
-      align-items: center;
-      margin-top: 12px;
-      font-size: 14px;
-    }
+      .two {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
 
-    .chk input {
-      width: auto;
-      accent-color: var(--sig);
-    }
+      .chk {
+        display: flex;
+        gap: 9px;
+        align-items: center;
+        margin-top: 12px;
+        font-size: 14px;
+      }
 
-    .chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px 14px;
-      margin-top: 6px;
-    }
+      .chk input {
+        width: auto;
+        accent-color: var(--sig);
+      }
 
-    .chip {
-      background: none;
-      border: 0;
-      border-bottom: 2px solid transparent;
-      font: 500 14px var(--sans);
-      color: var(--mute);
-      padding: 1px 0;
-      cursor: pointer;
-    }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 14px;
+        margin-top: 6px;
+      }
 
-    .chip[aria-pressed=true] {
-      color: var(--ink);
-      border-color: var(--sig);
-    }
+      .chip {
+        background: none;
+        border: 0;
+        border-bottom: 2px solid transparent;
+        font: 500 14px var(--sans);
+        color: var(--mute);
+        padding: 1px 0;
+        cursor: pointer;
+      }
 
-    #reset {
-      margin-top: 18px;
-      background: none;
-      border: 1px solid var(--ink);
-      color: var(--ink);
-      padding: 8px 12px;
-      font: 700 13px var(--sans);
-      cursor: pointer;
-      width: 100%;
-    }
+      .chip[aria-pressed=true] {
+        color: var(--ink);
+        border-color: var(--sig);
+      }
 
-    .count {
-      margin: 0 0 4px;
-      font: 400 12.5px var(--mono);
-      color: var(--mute);
-    }
+      #reset {
+        margin-top: 18px;
+        background: none;
+        border: 1px solid var(--ink);
+        color: var(--ink);
+        padding: 8px 12px;
+        font: 700 13px var(--sans);
+        cursor: pointer;
+        width: 100%;
+      }
 
-    .row {
-      display: grid;
-      grid-template-columns: 132px 1fr;
-      gap: 22px;
-      padding: 20px 0;
-      border-top: 1px solid var(--rule);
-    }
+      .count {
+        margin: 0 0 4px;
+        font: 400 12.5px var(--mono);
+        color: var(--mute);
+      }
 
-    .row:first-of-type {
-      border-top: 2px solid var(--ink);
-    }
-
-    @media (max-width: 560px) {
       .row {
-        grid-template-columns: 1fr;
-        gap: 6px;
+        display: grid;
+        grid-template-columns: 132px 1fr;
+        gap: 22px;
+        padding: 20px 0;
+        border-top: 1px solid var(--rule);
       }
-    }
 
-    .when {
-      font: 400 12.5px/1.5 var(--mono);
-      color: var(--mute);
-    }
+      .row:first-of-type {
+        border-top: 2px solid var(--ink);
+      }
 
-    .when b {
-      display: block;
-      font: 800 30px/1 var(--sans);
-      letter-spacing: -.03em;
-      color: var(--ink);
-      font-variant-numeric: tabular-nums;
-    }
+      @media (max-width: 560px) {
+        .row {
+          grid-template-columns: 1fr;
+          gap: 6px;
+        }
+      }
 
-    h3 {
-      margin: 0;
-      font: 800 22px/1.15 var(--sans);
-      letter-spacing: -.015em;
-    }
+      .when {
+        font: 400 12.5px/1.5 var(--mono);
+        color: var(--mute);
+      }
 
-    h3 a {
-      color: inherit;
-      text-decoration: none;
-      background: linear-gradient(var(--sig), var(--sig)) 0 100%/0 2px no-repeat;
-    }
+      .when b {
+        display: block;
+        font: 800 30px/1 var(--sans);
+        letter-spacing: -.03em;
+        color: var(--ink);
+        font-variant-numeric: tabular-nums;
+      }
 
-    h3 a:hover {
-      background-size: 100% 2px;
-    }
+      h3 {
+        margin: 0;
+        font: 800 22px/1.15 var(--sans);
+        letter-spacing: -.015em;
+      }
 
-    .tag {
-      font: 500 12px var(--mono);
-      padding: 1px 6px;
-      margin-left: 8px;
-      vertical-align: 2px;
-      background: var(--ink);
-      color: var(--paper);
-    }
+      h3 a {
+        color: inherit;
+        text-decoration: none;
+        background: linear-gradient(var(--sig), var(--sig)) 0 100%/0 2px no-repeat;
+      }
 
-    .tag.iit {
-      background: var(--sig);
-      color: var(--sigx);
-    }
+      h3 a:hover {
+        background-size: 100% 2px;
+      }
 
-    .src {
-      font: 400 12px var(--mono);
-      color: var(--mute);
-      margin: 3px 0 8px;
-    }
+      .tag {
+        font: 500 12px var(--mono);
+        padding: 1px 6px;
+        margin-left: 8px;
+        vertical-align: 2px;
+        background: var(--ink);
+        color: var(--paper);
+      }
 
-    ul {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: grid;
-      gap: 4px;
-    }
+      .tag.iit {
+        background: var(--sig);
+        color: var(--sigx);
+      }
 
-    li {
-      display: grid;
-      grid-template-columns: 72px 1fr;
-      gap: 10px;
-      font-size: 15.5px;
-    }
+      .src {
+        font: 400 12px var(--mono);
+        color: var(--mute);
+        margin: 3px 0 8px;
+      }
 
-    li::before {
-      display: none;
-    }
+      ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        gap: 4px;
+      }
 
-    li > i {
-      font: 400 12px/1.9 var(--mono);
-      color: var(--mute);
-      font-style: normal;
-    }
+      li {
+        display: grid;
+        grid-template-columns: 72px 1fr;
+        gap: 10px;
+        font-size: 15.5px;
+      }
 
-    li.topic {
-      font-weight: 700;
-    }
+      li::before {
+        display: none;
+      }
 
-    .foot {
-      margin-top: 9px;
-      font: 400 12px var(--mono);
-      color: var(--mute);
-    }
+      li > i {
+        font: 400 12px/1.9 var(--mono);
+        color: var(--mute);
+        font-style: normal;
+      }
 
-    .foot .ok {
-      color: var(--ok);
-    }
+      li.topic {
+        font-weight: 700;
+      }
 
-    .empty {
-      padding: 40px 0;
-      color: var(--mute);
-    }
-  </style>
-</head>
-<body>
-  <div class="page">
-    <header>
-      <div>
-        <h1>Hackathon<br>Finder</h1>
-        <div class="sub" id="upd"></div>
-      </div>
-      <div style="text-align:right">
-        <button class="refresh" id="refresh">Refresh data</button>
-        <div id="msg" role="status"></div>
-      </div>
-    </header>
+      .foot {
+        margin-top: 9px;
+        font: 400 12px var(--mono);
+        color: var(--mute);
+      }
 
-    <nav role="tablist">
-      <button class="tab" role="tab" data-k="hackathon" aria-selected="true">Hackathons</button>
-      <button class="tab" role="tab" data-k="conference" aria-selected="false">Conferences</button>
-    </nav>
+      .foot .ok {
+        color: var(--ok);
+      }
 
-    <div class="cols">
-      <aside>
-        <label for="q">Search by name or keyword</label>
-        <input id="q" placeholder="hackathon name, llm, security, web">
+      .empty {
+        padding: 40px 0;
+        color: var(--mute);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header>
+        <div>
+          <h1>Hackathon<br>Finder</h1>
+          <div class="sub" id="upd"></div>
+        </div>
+        <div style="text-align:right">
+          <button class="refresh" id="refresh">Refresh data</button>
+          <div id="msg" role="status"></div>
+        </div>
+      </header>
 
-        <label for="s1">Starts on or after</label>
-        <input type="date" id="s1">
+      <nav role="tablist">
+        <button class="tab" role="tab" data-k="hackathon" aria-selected="true">Hackathons</button>
+        <button class="tab" role="tab" data-k="conference" aria-selected="false">Conferences</button>
+      </nav>
 
-        <label for="e2">Ends on or before</label>
-        <input type="date" id="e2">
+      <div class="cols">
+        <aside>
+          <label for="q">Search by name or keyword</label>
+          <input id="q" placeholder="hackathon name, llm, security, web">
 
-        <label for="mode">Mode</label>
-        <select id="mode">
-          <option value="">Any</option>
-          <option>Online</option>
-          <option>Offline</option>
-        </select>
+          <label for="s1">Starts on or after</label>
+          <input type="date" id="s1">
 
-        <label for="region">Region</label>
-        <select id="region">
-          <option value="">Any</option>
-        </select>
+          <label for="e2">Ends on or before</label>
+          <input type="date" id="e2">
 
-        <label for="prize">Min prize</label>
-        <div class="two">
-          <select id="cur" aria-label="Currency">
+          <label for="mode">Mode</label>
+          <select id="mode">
+            <option value="">Any</option>
+            <option>Online</option>
+            <option>Offline</option>
+          </select>
+
+          <label for="region">Region</label>
+          <select id="region">
             <option value="">Any</option>
           </select>
-          <input type="number" id="prize" min="0" placeholder="0">
-        </div>
 
-        <label for="src">Source</label>
-        <select id="src">
-          <option value="">All</option>
-        </select>
-
-        <label for="sort">Sort</label>
-        <select id="sort">
-          <option value="end">Ending soonest</option>
-          <option value="start">Starting soonest</option>
-          <option value="prize">Biggest prize</option>
-          <option value="region">Region A–Z</option>
-        </select>
-
-        <div class="chk">
-          <input type="checkbox" id="travel">
-          <label for="travel" style="margin:0;font:inherit;color:inherit">Free travel / stay</label>
-        </div>
-
-        <div class="chk">
-          <input type="checkbox" id="big">
-          <label for="big" style="margin:0;font:inherit;color:inherit">Big companies only</label>
-        </div>
-
-        <div class="chk">
-          <input type="checkbox" id="iitf">
-          <label for="iitf" style="margin:0;font:inherit;color:inherit">Hosted by an IIT</label>
-        </div>
-
-        <label>Topics</label>
-        <div class="chips" id="topics"></div>
-
-        <button id="reset" type="button">Reset filters</button>
-      </aside>
-
-      <main>
-        <p class="count" id="count"></p>
-        <div id="list"></div>
-      </main>
-    </div>
-  </div>
-
-  <script src="data.js"></script>
-  <script>
-    const $ = id => document.getElementById(id);
-    const today = new Date().toISOString().slice(0, 10);
-    let live = [];
-    let kind = "hackathon";
-    const topics = new Set();
-
-    const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;"
-    }[c]));
-
-    const ended = h => {
-      const e = h.end || h.deadline || h.start;
-      return e ? e < today : false;
-    };
-
-    const SYN = [
-      ["ai", "ml", "machine learning", "llm", "gpt", "genai", "generative", "deep learning", "neural", "nlp", "vision", "agent", "agentic", "prompt", "rag", "chatbot", "data science"],
-      ["web", "frontend", "backend", "fullstack", "full-stack", "react", "app", "apps", "mobile", "android", "ios", "saas", "api", "software", "cloud", "devops"],
-      ["security", "cyber", "ctf", "hacking", "infosec", "pentest", "privacy"],
-      ["blockchain", "web3", "ethereum", "solana", "defi", "nft", "smart contract", "crypto"],
-      ["iot", "hardware", "robotics", "robot", "ros", "embedded", "drone", "arduino", "vlsi", "fpga"],
-      ["data", "analytics", "visualization", "database", "big data", "sql"],
-      ["health", "medical", "biotech", "medtech", "pharma"],
-      ["climate", "sustainability", "green", "energy", "agri", "environment"],
-      ["fintech", "finance", "banking", "payments", "trading", "upi"],
-      ["game", "games", "gaming", "unity", "unreal", "esports"],
-      ["open source", "oss", "foss"],
-      ["software engineering", "programming", "coding", "algorithm", "dsa", "competitive programming"]
-    ];
-
-    const expand = w => new Set([
-      w,
-      ...SYN.filter(a => a.includes(w) || a.some(x => x.length > 3 && w.length > 3 && (x.includes(w) || w.includes(x)))).flat()
-    ]);
-
-    const fill = (id, vals) => {
-      const e = $(id);
-      while (e.options.length > 1) e.remove(1);
-      [...new Set(vals.filter(Boolean))].sort().forEach(v => e.add(new Option(v, v)));
-    };
-
-    const fmt = d => d ? new Date(d + "T00:00").toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" }) : null;
-    const money = h => h.cur + h.prize.toLocaleString(h.cur === "₹" ? "en-IN" : "en-US");
-    const FIELDS = ["q", "s1", "e2", "mode", "region", "cur", "prize", "src", "travel", "big", "iitf"];
-
-    function reset() {
-      FIELDS.forEach(id => {
-        const e = $(id);
-        if (e.type === "checkbox") e.checked = false;
-        else if (e.tagName === "SELECT") e.selectedIndex = 0;
-        else {
-          e.value = "";
-          if (e.type === "date") e.valueAsDate = null;
-        }
-      });
-      $("sort").value = "end";
-      topics.clear();
-      document.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", "false"));
-      render();
-    }
-
-    function setup() {
-      live = (window.HACKATHONS || []).filter(h => !ended(h) && (h.kind || "hackathon") === kind);
-      $("upd").textContent = window.UPDATED
-        ? "scraped " + new Date(window.UPDATED).toLocaleString() + " · finished events hidden"
-        : "No data yet. Press Refresh data.";
-
-      fill("src", live.map(h => h.source));
-      fill("cur", live.map(h => h.prize && h.cur));
-      fill("region", live.map(h => h.mode === "Offline" && h.region));
-
-      $("topics").innerHTML = "";
-      [...new Set(live.flatMap(h => h.tags))].sort().forEach(t => {
-        const c = document.createElement("button");
-        c.className = "chip";
-        c.type = "button";
-        c.textContent = t;
-        c.setAttribute("aria-pressed", "false");
-        c.onclick = () => {
-          const on = !topics.has(t);
-          on ? topics.add(t) : topics.delete(t);
-          c.setAttribute("aria-pressed", on);
-          render();
-        };
-        $("topics").append(c);
-      });
-
-      reset();
-    }
-
-    function render() {
-      const q = $("q").value.toLowerCase().split(/[,\s]+/).filter(Boolean);
-      const s1 = $("s1").value;
-      const e2 = $("e2").value;
-      const mode = $("mode").value;
-      const reg = $("region").value;
-      const cur = $("cur").value;
-      const mp = +$("prize").value || 0;
-      const src = $("src").value;
-      const tr = $("travel").checked;
-      const big = $("big").checked;
-      const iit = $("iitf").checked;
-      const terms = q.map(expand);
-
-      const score = h => {
-        if (!terms.length) return 0;
-        const hay = (h.title + " " + h.org + " " + h.brief + " " + h.desc + " " + h.tags.join(" ")).toLowerCase();
-        return terms.filter(s => [...s].some(t => hay.includes(t))).length;
-      };
-
-      const base = live.filter(h =>
-        (!q.length || score(h) > 0) &&
-        (!e2 || !h.end || h.end <= e2) &&
-        (!mode || h.mode === mode) &&
-        (!reg || h.region === reg) &&
-        (!cur || h.cur === cur) &&
-        (!mp || h.prize >= mp) &&
-        (!src || h.source === src) &&
-        (!tr || h.freeTravel) &&
-        (!big || h.company) &&
-        (!iit || h.iit) &&
-        (!topics.size || h.tags.some(t => topics.has(t)))
-      );
-
-      const r = base.filter(h => !s1 || ((h.start || h.deadline || h.end) >= s1));
-      const hid = base.length - r.length;
-
-      const k = $("sort").value || "end";
-      const key = h => k === "prize" ? -h.prize
-        : k === "region" ? (h.region || "~")
-        : k === "start" ? (h.start || h.deadline || h.end || "9999")
-        : (h.end || h.deadline || h.start || "9999");
-
-      r.sort((a, b) => (q.length ? score(b) - score(a) : 0) || (key(a) < key(b) ? -1 : key(a) > key(b) ? 1 : 0));
-
-      $("count").textContent = r.length + " " + kind + (r.length == 1 ? "" : "s") + (hid ? ` · ${hid} hidden: no start date known` : "");
-
-      $("list").innerHTML = r.length ? r.map(h => {
-        const lead = h.start || h.deadline || h.end;
-        const cap = h.start ? "starts" : h.deadline ? (kind === "conference" ? "paper due" : "register by") : "ends";
-        const d = lead && new Date(lead + "T00:00");
-        const tt = x => h[x] ? " " + h[x] : "";
-        const span = [h.start && fmt(h.start) + tt("startTime"), h.end && fmt(h.end) + tt("endTime")].filter(Boolean).join(" → ") || "Not listed";
-        const by = [h.org && esc(h.org), h.company && "<b>" + esc(h.company) + "</b>"].filter(Boolean).join(" · ") || "Not listed";
-        const li = (l, v, c = "") => `<li class="${c}"><i>${l}</i><span>${v}</span></li>`;
-        const bullets = li("topic", esc(h.brief), "topic") +
-          (kind === "conference"
-            ? li("rank", esc(h.org) || "Not listed") + li("student", h.ticket ? esc(h.ticket) : "Not listed. Check the site")
-            : li("prize", h.prize ? esc(money(h)) : "Not listed") + li("by", by)) +
-          li("when", span + (h.deadline && h.start ? ` · ${kind === "conference" ? "paper due" : "register by"} ${fmt(h.deadline)}` : "")) +
-          li("where", h.mode + (h.mode === "Offline" ? " · " + esc(h.region || "Region not listed") : ""));
-
-        return `<article class="row">
-          <div class="when">${d ? `<b>${d.getDate()}</b>${d.toLocaleString(undefined, { month: "short" })} ${d.getFullYear()}<br>${cap}` : "no date"}</div>
-          <div>
-            <h3><a href="${esc(h.url)}" target="_blank" rel="noopener">${esc(h.title)}</a>${h.iit ? `<span class="tag iit">${esc(h.iit)}</span>` : ""}</h3>
-            <div class="src">${esc(h.source)}</div>
-            <ul>${bullets}</ul>
-            <div class="foot">${h.freeTravel ? '<span class="ok">Free travel / stay</span> · ' : ""}${h.start && h.start < today ? "Ongoing · " : ""}${h.tags.map(esc).join(" / ")}</div>
+          <label for="prize">Min prize</label>
+          <div class="two">
+            <select id="cur" aria-label="Currency">
+              <option value="">Any</option>
+            </select>
+            <input type="number" id="prize" min="0" placeholder="0">
           </div>
-        </article>`;
-      }).join("") : '<p class="empty">Nothing matches these filters.</p>';
-    }
 
-    FIELDS.forEach(id => {
-      $(id).oninput = render;
-      $(id).onchange = render;
-    });
-    $("sort").oninput = render;
-    $("sort").onchange = render;
-    $("reset").onclick = reset;
+          <label for="src">Source</label>
+          <select id="src">
+            <option value="">All</option>
+          </select>
 
-    document.querySelectorAll(".tab").forEach(b => {
-      b.onclick = () => {
-        document.querySelectorAll(".tab").forEach(x => x.setAttribute("aria-selected", x === b));
-        kind = b.dataset.k;
-        setup();
+          <label for="sort">Sort</label>
+          <select id="sort">
+            <option value="end">Ending soonest</option>
+            <option value="start">Starting soonest</option>
+            <option value="prize">Biggest prize</option>
+            <option value="region">Region A–Z</option>
+          </select>
+
+          <div class="chk">
+            <input type="checkbox" id="travel">
+            <label for="travel" style="margin:0;font:inherit;color:inherit">Free travel / stay</label>
+          </div>
+
+          <div class="chk">
+            <input type="checkbox" id="big">
+            <label for="big" style="margin:0;font:inherit;color:inherit">Big companies only</label>
+          </div>
+
+          <div class="chk">
+            <input type="checkbox" id="iitf">
+            <label for="iitf" style="margin:0;font:inherit;color:inherit">Hosted by an IIT</label>
+          </div>
+
+          <label>Topics</label>
+          <div class="chips" id="topics"></div>
+
+          <button id="reset" type="button">Reset filters</button>
+        </aside>
+
+        <main>
+          <p class="count" id="count"></p>
+          <div id="list"></div>
+        </main>
+      </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script>
+      const $ = id => document.getElementById(id);
+      const today = new Date().toISOString().slice(0, 10);
+      let live = [];
+      let kind = "hackathon";
+      const topics = new Set();
+
+      const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;"
+      }[c]));
+
+      const ended = h => {
+        const e = h.end || h.deadline || h.start;
+        return e ? e < today : false;
       };
-    });
 
-    $("refresh").onclick = async () => {
-      const b = $("refresh");
-      b.disabled = true;
-      $("msg").textContent = "starting…";
-      try {
-        await fetch("/api/refresh", { method: "POST", body: JSON.stringify({ fast: false }) });
-        const iv = setInterval(async () => {
-          const s = await (await fetch("/api/status")).json();
-          $("msg").textContent = (s.log.at(-1) || "").slice(0, 70);
-          if (!s.running) {
-            clearInterval(iv);
-            const sc = document.createElement("script");
-            sc.src = "data.js?t=" + Date.now();
-            sc.onload = () => {
-              setup();
-              b.disabled = false;
-              $("msg").textContent = "done";
-            };
-            document.body.append(sc);
+      const SYN = [
+        ["ai", "ml", "machine learning", "llm", "gpt", "genai", "generative", "deep learning", "neural", "nlp", "vision", "agent", "agentic", "prompt", "rag", "chatbot", "data science"],
+        ["web", "frontend", "backend", "fullstack", "full-stack", "react", "app", "apps", "mobile", "android", "ios", "saas", "api", "software", "cloud", "devops"],
+        ["security", "cyber", "ctf", "hacking", "infosec", "pentest", "privacy"],
+        ["blockchain", "web3", "ethereum", "solana", "defi", "nft", "smart contract", "crypto"],
+        ["iot", "hardware", "robotics", "robot", "ros", "embedded", "drone", "arduino", "vlsi", "fpga"],
+        ["data", "analytics", "visualization", "database", "big data", "sql"],
+        ["health", "medical", "biotech", "medtech", "pharma"],
+        ["climate", "sustainability", "green", "energy", "agri", "environment"],
+        ["fintech", "finance", "banking", "payments", "trading", "upi"],
+        ["game", "games", "gaming", "unity", "unreal", "esports"],
+        ["open source", "oss", "foss"],
+        ["software engineering", "programming", "coding", "algorithm", "dsa", "competitive programming"]
+      ];
+
+      const expand = w => new Set([
+        w,
+        ...SYN.filter(a => a.includes(w) || a.some(x => x.length > 3 && w.length > 3 && (x.includes(w) || w.includes(x)))).flat()
+      ]);
+
+      const fill = (id, vals) => {
+        const e = $(id);
+        while (e.options.length > 1) e.remove(1);
+        [...new Set(vals.filter(Boolean))].sort().forEach(v => e.add(new Option(v, v)));
+      };
+
+      const fmt = d => d ? new Date(d + "T00:00").toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" }) : null;
+      const money = h => h.cur + h.prize.toLocaleString(h.cur === "₹" ? "en-IN" : "en-US");
+      const FIELDS = ["q", "s1", "e2", "mode", "region", "cur", "prize", "src", "travel", "big", "iitf"];
+
+      function reset() {
+        FIELDS.forEach(id => {
+          const e = $(id);
+          if (e.type === "checkbox") e.checked = false;
+          else if (e.tagName === "SELECT") e.selectedIndex = 0;
+          else {
+            e.value = "";
+            if (e.type === "date") e.valueAsDate = null;
           }
-        }, 2000);
-      } catch (e) {
-        $("msg").textContent = "Server not running. Start it: python server.py";
-        b.disabled = false;
+        });
+        $("sort").value = "end";
+        topics.clear();
+        document.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", "false"));
+        render();
       }
-    };
 
-    setup();
-  </script>
-</body>
-</html>
+      function setup() {
+        live = (window.HACKATHONS || []).filter(h => !ended(h) && (h.kind || "hackathon") === kind);
+        $("upd").textContent = window.UPDATED
+          ? "scraped " + new Date(window.UPDATED).toLocaleString() + " · finished events hidden"
+          : "No data yet. Press Refresh data.";
+
+        fill("src", live.map(h => h.source));
+        fill("cur", live.map(h => h.prize && h.cur));
+        fill("region", live.map(h => h.mode === "Offline" && h.region));
+
+        $("topics").innerHTML = "";
+        [...new Set(live.flatMap(h => h.tags))].sort().forEach(t => {
+          const c = document.createElement("button");
+          c.className = "chip";
+          c.type = "button";
+          c.textContent = t;
+          c.setAttribute("aria-pressed", "false");
+          c.onclick = () => {
+            const on = !topics.has(t);
+            on ? topics.add(t) : topics.delete(t);
+            c.setAttribute("aria-pressed", on);
+            render();
+          };
+          $("topics").append(c);
+        });
+
+        reset();
+      }
+
+      function render() {
+        const q = $("q").value.toLowerCase().split(/[,\s]+/).filter(Boolean);
+        const s1 = $("s1").value;
+        const e2 = $("e2").value;
+        const mode = $("mode").value;
+        const reg = $("region").value;
+        const cur = $("cur").value;
+        const mp = +$("prize").value || 0;
+        const src = $("src").value;
+        const tr = $("travel").checked;
+        const big = $("big").checked;
+        const iit = $("iitf").checked;
+        const terms = q.map(expand);
+
+        const score = h => {
+          if (!terms.length) return 0;
+          const hay = (h.title + " " + h.org + " " + h.brief + " " + h.desc + " " + h.tags.join(" ")).toLowerCase();
+          return terms.filter(s => [...s].some(t => hay.includes(t))).length;
+        };
+
+        const base = live.filter(h =>
+          (!q.length || score(h) > 0) &&
+          (!e2 || !h.end || h.end <= e2) &&
+          (!mode || h.mode === mode) &&
+          (!reg || h.region === reg) &&
+          (!cur || h.cur === cur) &&
+          (!mp || h.prize >= mp) &&
+          (!src || h.source === src) &&
+          (!tr || h.freeTravel) &&
+          (!big || h.company) &&
+          (!iit || h.iit) &&
+          (!topics.size || h.tags.some(t => topics.has(t)))
+        );
+
+        const r = base.filter(h => !s1 || ((h.start || h.deadline || h.end) >= s1));
+        const hid = base.length - r.length;
+
+        const k = $("sort").value || "end";
+        const key = h => k === "prize" ? -h.prize
+          : k === "region" ? (h.region || "~")
+          : k === "start" ? (h.start || h.deadline || h.end || "9999")
+          : (h.end || h.deadline || h.start || "9999");
+
+        r.sort((a, b) => (q.length ? score(b) - score(a) : 0) || (key(a) < key(b) ? -1 : key(a) > key(b) ? 1 : 0));
+
+        $("count").textContent = r.length + " " + kind + (r.length == 1 ? "" : "s") + (hid ? ` · ${hid} hidden: no start date known` : "");
+
+        $("list").innerHTML = r.length ? r.map(h => {
+          const lead = h.start || h.deadline || h.end;
+          const cap = h.start ? "starts" : h.deadline ? (kind === "conference" ? "paper due" : "register by") : "ends";
+          const d = lead && new Date(lead + "T00:00");
+          const tt = x => h[x] ? " " + h[x] : "";
+          const span = [h.start && fmt(h.start) + tt("startTime"), h.end && fmt(h.end) + tt("endTime")].filter(Boolean).join(" → ") || "Not listed";
+          const by = [h.org && esc(h.org), h.company && "<b>" + esc(h.company) + "</b>"].filter(Boolean).join(" · ") || "Not listed";
+          const li = (l, v, c = "") => `<li class="${c}"><i>${l}</i><span>${v}</span></li>`;
+          const bullets = li("topic", esc(h.brief), "topic") +
+            (kind === "conference"
+              ? li("rank", esc(h.org) || "Not listed") + li("student", h.ticket ? esc(h.ticket) : "Not listed. Check the site")
+              : li("prize", h.prize ? esc(money(h)) : "Not listed") + li("by", by)) +
+            li("when", span + (h.deadline && h.start ? ` · ${kind === "conference" ? "paper due" : "register by"} ${fmt(h.deadline)}` : "")) +
+            li("where", h.mode + (h.mode === "Offline" ? " · " + esc(h.region || "Region not listed") : ""));
+
+          return `<article class="row">
+            <div class="when">${d ? `<b>${d.getDate()}</b>${d.toLocaleString(undefined, { month: "short" })} ${d.getFullYear()}<br>${cap}` : "no date"}</div>
+            <div>
+              <h3><a href="${esc(h.url)}" target="_blank" rel="noopener">${esc(h.title)}</a>${h.iit ? `<span class="tag iit">${esc(h.iit)}</span>` : ""}</h3>
+              <div class="src">${esc(h.source)}</div>
+              <ul>${bullets}</ul>
+              <div class="foot">${h.freeTravel ? '<span class="ok">Free travel / stay</span> · ' : ""}${h.start && h.start < today ? "Ongoing · " : ""}${h.tags.map(esc).join(" / ")}</div>
+            </div>
+          </article>`;
+        }).join("") : '<p class="empty">Nothing matches these filters.</p>';
+      }
+
+      FIELDS.forEach(id => {
+        $(id).oninput = render;
+        $(id).onchange = render;
+      });
+      $("sort").oninput = render;
+      $("sort").onchange = render;
+      $("reset").onclick = reset;
+
+      document.querySelectorAll(".tab").forEach(b => {
+        b.onclick = () => {
+          document.querySelectorAll(".tab").forEach(x => x.setAttribute("aria-selected", x === b));
+          kind = b.dataset.k;
+          setup();
+        };
+      });
+
+      $("refresh").onclick = async () => {
+        const b = $("refresh");
+        b.disabled = true;
+        $("msg").textContent = "starting…";
+        try {
+          await fetch("/api/refresh", { method: "POST", body: JSON.stringify({ fast: false }) });
+          const iv = setInterval(async () => {
+            const s = await (await fetch("/api/status")).json();
+            $("msg").textContent = (s.log.at(-1) || "").slice(0, 70);
+            if (!s.running) {
+              clearInterval(iv);
+              const sc = document.createElement("script");
+              sc.src = "data.js?t=" + Date.now();
+              sc.onload = () => {
+                setup();
+                b.disabled = false;
+                $("msg").textContent = "done";
+              };
+              document.body.append(sc);
+            }
+          }, 2000);
+        } catch (e) {
+          $("msg").textContent = "Server not running. Start it: python server.py";
+          b.disabled = false;
+        }
+      };
+
+      setup();
+    </script>
+  </body>
+  </html>
