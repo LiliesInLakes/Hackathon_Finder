@@ -7,3 +7,6 @@ llm is also not creating a brief of the hackathon. infact there is no local llm 
 it isnt able to filter reskill
 and the anual entries have correct hackathon names but have bogus data. Hopefully will be solved by plugging in hackathon.
 ends on doesnt work on unstop but works on devfolio. 
+needs to have a by company filter instead of just naming it big companies only. 
+it needs to scrape the net better because it doesnt list lfx mentorship, gsoc under open source
+want to host it on some private but shareable link to share to friends
