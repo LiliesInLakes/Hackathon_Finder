@@ -69,7 +69,7 @@ Between sessions the working scraper.py gained (not by Claude): Ollama small-mod
 - GSoC is on no scraped platform: needs its own "programs" source.
 
 ### Build order (each with "done when")
-0. **Cloud spike**: run current scraper once in the cloud job. Done when there is a per-source table of items found and which sources are blocked (datacenter IPs may be blocked: Unstop/Devfolio/Kaggle suspects). Do NOT build features before this.
+0. [script ready, NOT YET RUN] **Cloud spike**: run current scraper once in the cloud job. Done when there is a per-source table of items found and which sources are blocked (datacenter IPs may be blocked: Unstop/Devfolio/Kaggle suspects). Do NOT build features before this.
 1. **Schema, health report, debug mode**: per-source count, % with start/end/deadline/region, HTTP errors, duration; `dateSource` + `dateConfidence` per item; debug UI = raw JSON per card, "why hidden" count per filter, scrape log, link-check badge. Done when any card's field origins are visible on localhost.
 2. **Date normalisation**: one `parse_date()` for all sources, tz-aware, output `YYYY-MM-DD` + optional `HH:MM` + `tz`. Done when all sources pass one schema check and Unstop "ends by" behaves like Devfolio.
 3. **Filters**: topic exclude, company multi-select (roles above), "Not listed" group for date/region/prize, Reskilll fixes (set region + cur, keep card text searchable). Done when the filter matrix passes for every source incl. Reskilll.
@@ -79,7 +79,8 @@ Between sessions the working scraper.py gained (not by Claude): Ollama small-mod
 7. **Publish**: static deploy to `<name>.pages.dev` with OG/meta tags and indexable. Done when anyone can open the link on a phone with no login, the link preview shows a title and description, and the shared build contains no debug fields.
 
 ### Still needed from user
-- `manual.json` and a recent `data.js` (not uploaded yet; needed for steps 3 and 4).
+- `manual.json` (needed for steps 3 and 4). `data.js` received 2026-12-10.
+- Run the spike and share `spike_report.md`.
 - Answer the two OPEN items above (GDSC open-to-all events; topic include OR/AND) before building step 3.
 
 ### Session note
@@ -144,3 +145,9 @@ Publish (step 7) can ship first without 8-10; accounts are added to the live sit
 ### Addendum A update 4 (user-confirmed)
 - **Calendar v1 = "Add to Google Calendar" prefilled links** (user: dates rarely change, so no auto-sync needed now). Direct Google sync becomes optional/later; step 9 shrinks to link buttons + milestone checkboxes. No Google OAuth, no verification, no domain dependency.
 - **Counting users:** (a) visitors: Cloudflare Web Analytics (free, cookieless; enable on the Pages project, verify setup); (b) accounts: Supabase dashboard, Authentication > Users (total + sign-up dates); (c) optional: count saves with a SQL query on saved_items (no extra tracking). Mention analytics in the privacy policy. Do not add per-user tracking beyond this.
+
+## Session 2026-12-10
+- Added `spike.py` + `.github/workflows/spike.yml` (manual trigger). No changes to scraper.py, server.py, index.html, data.js.
+- Spike NOT run in the cloud yet: Claude's sandbox cannot reach the source sites (only GitHub raw). Step 0 stays open until the report exists. Do not start step 1 before that.
+- Baseline from data.js (updated 2026-12-06, 330 items): Unstop 157, Reskilll 125, Devfolio 22, CCF-Deadlines 21, Manual 5.
+- Known issues: no items in data.js from Devpost, MLH, Hack2skill, HackerEarth, Kaggle, Luma (cause unknown; spike should show). CONFS files returning 404, silently skipped: SE/sigsoft, DB/kdd, SC/sc, SC/osdi, SC/sosp (correct paths not checked).
